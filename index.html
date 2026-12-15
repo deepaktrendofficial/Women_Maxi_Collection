@@ -1,265 +1,660 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Round Neck Checkered Cotswool</title>
+  <title>Deepak Trend - Women Maxi Collection</title>
   <style>
     :root {
-      --ink: #1e2d24;          /* Deep Forest Dark Green for crisp readability */
-      --muted: #5a6d62;        /* Muted Sage-Slate for secondary text */
-      --accent: #244a36;       /* Rich Boutique Dark Green for buttons & highlights */
-      --accent-hover: #183526; /* Deeper Dark Green on hover */
-      --sage: #8da393;         /* Soft Sage Green */
-      --sage-light: #e5ece6;   /* Pale Sage tint for header & badges */
-      --bg: #faf8f2;           /* Warm Ivory Cream background */
-      --card: #ffffff;         /* Crisp White card surface */
-      --line: #dce3dc;         /* Delicate Sage-Cream border */
+      --ink: #17282b;            /* Deep Slate-Teal for crisp readability */
+      --muted: #566d70;          /* Muted Teal-Grey for secondary text */
+      --accent: #1f565c;         /* Midnight Teal for brand & primary buttons */
+      --accent-hover: #164045;   /* Deeper Teal on hover */
+      --gold: #a37c36;           /* Antique Gold accent */
+      --gold-soft: #f5efe3;      /* Soft Warm Gold tint */
+      --bg: #faf9f6;             /* Soft Alabaster-Cream background */
+      --card: #ffffff;           /* Crisp White card surface */
+      --line: #dce4e3;           /* Subtle Teal-Mist border */
+      --footer-bg: #f1f5f4;      /* Soft Mist-Cream footer */
+      --header-grad: linear-gradient(135deg, #eef4f4 0%, #f7f4ec 58%, #faf9f6 100%);
+      --shadow-sm: 0 4px 12px rgba(23, 40, 43, 0.05);
+      --shadow-md: 0 8px 20px rgba(23, 40, 43, 0.09);
+      --btn-text: #faf9f6;
+      --warn-border: #e5d2aa;
     }
+
+    html[data-theme="dark"] {
+      --ink: #eef4f4;            /* Crisp Ivory-Mist text */
+      --muted: #9eb4b7;          /* Soft Sea-Mist secondary text */
+      --accent: #6ab4bc;         /* Luminous Aqua-Teal for brand & buttons */
+      --accent-hover: #83c6cd;   /* Brighter Aqua on hover */
+      --gold: #d4ab5c;           /* Warm Antique Gold accent */
+      --gold-soft: #262117;      /* Deep Gold-Umber tint */
+      --bg: #0f181a;             /* Midnight Slate-Teal background */
+      --card: #162326;           /* Elevated Dark Teal card */
+      --line: #273b40;           /* Subtle Deep-Teal border */
+      --footer-bg: #121d20;      /* Dark Slate-Teal footer */
+      --header-grad: linear-gradient(135deg, #162528 0%, #131e21 60%, #0f181a 100%);
+      --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.42);
+      --btn-text: #0d1618;
+      --warn-border: #594726;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Georgia', 'Times New Roman', serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
+
     header {
       text-align: center;
-      padding: 48px 18px 34px;
-      background: linear-gradient(135deg, var(--sage-light) 0%, #f4efe4 100%);
+      padding: 36px 18px 34px;
+      background: var(--header-grad);
       border-bottom: 1px solid var(--line);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 4.5vw, 38px);
-      letter-spacing: 0.08em;
-      font-weight: 600;
+
+    .top-utility {
+      max-width: 1140px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
       color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
     }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      color: var(--btn-text);
+      border-color: var(--accent);
+    }
+
+    h1.shop-name {
+      margin: 0 0 8px;
+      font-size: clamp(34px, 6.5vw, 56px);
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .collection-title {
+      margin: 0 0 12px;
+      font-size: clamp(16px, 2.8vw, 22px);
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
     header p {
       margin: 0;
       color: var(--muted);
       font-family: Arial, sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
-    main {
-      max-width: 980px;
-      margin: 32px auto;
-      padding: 0 16px 48px;
+
+    /* Social Bar Styles */
+    .social-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
     }
-    section { margin: 32px 0; }
-    h2 {
-      font-size: 22px;
-      margin: 0 0 18px;
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
       color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      margin-top: 0;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
-    .item {
+
+    .social-link:hover {
+      background: var(--accent);
+      color: var(--btn-text);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 30px auto;
+      padding: 0 18px 48px;
+    }
+
+    /* Size Selector Tabs */
+    .size-switcher-wrap {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .switcher-prompt {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 12px;
+    }
+
+    .size-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .size-tab {
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      text-align: left;
+      min-width: 240px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .size-tab:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .size-tab.active {
+      background: var(--accent);
+      color: var(--btn-text);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tab-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-sub {
+      display: block;
+      font-size: 12px;
+      margin-top: 3px;
+      opacity: 0.88;
+    }
+
+    /* Active Collection Panel */
+    section.size-panel {
+      display: none;
       background: var(--card);
       border: 1px solid var(--line);
-      border-top: 3px solid var(--sage);
-      border-radius: 12px;
-      padding: 20px 18px;
-      box-shadow: 0 4px 14px rgba(30, 45, 36, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-top: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 20px 28px;
+      box-shadow: var(--shadow-sm);
     }
+
+    section.size-panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .size-badge {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--warn-border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .item {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
     .item:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(30, 45, 36, 0.09);
+      box-shadow: var(--shadow-md);
     }
+
     .num {
       font-family: Arial, sans-serif;
       font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.14em;
+      color: var(--gold);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
+
     .item h3 {
-      margin: 8px 0 12px;
+      margin: 8px 0 10px;
       font-size: 18px;
       color: var(--ink);
       font-weight: 600;
     }
+
     .item p {
-      margin: 7px 0;
+      margin: 5px 0;
       font-family: Arial, sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.45;
       color: var(--ink);
     }
+
     .item p strong {
       color: var(--accent);
     }
-    a {
+
+    .item a {
       display: block;
       text-align: center;
       text-decoration: none;
       background: var(--accent);
-      color: #faf8f2;
+      color: var(--btn-text);
       font-family: Arial, sans-serif;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 13.5px;
+      font-weight: 700;
+      font-size: 13px;
       letter-spacing: 0.03em;
-      margin-top: 16px;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    a:hover { background: var(--accent-hover); }
+
+    .item-actions {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .item a:hover {
+      background: var(--accent-hover);
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
       font-family: Arial, sans-serif;
       font-size: 13px;
-      padding: 20px 16px 34px;
+      padding: 30px 16px 40px;
       border-top: 1px solid var(--line);
+      background: var(--footer-bg);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .footer-title {
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    footer .social-bar {
+      margin-top: 0;
+      margin-bottom: 18px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>ROUND NECK CHECKERED COTSWOOL</h1>
-    <p>Explore the collection • Choose your size • Order on Amazon</p>
+    <div class="top-utility">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch light or dark theme">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Theme</span>
+      </button>
+    </div>
+
+    <h1 class="shop-name">DEEPAK TREND</h1>
+    <div class="collection-title">Women Maxi Collection</div>
+    <p>Choose your exact fit first • Regular Size (XL) or Plus / Double Size (XXL) • Order on Amazon or Flipkart</p>
+
+    <!-- Social Links: Insta -> YT -> WP -> FB -> Threads -> Website -->
+    <div class="social-bar" aria-label="Deepak Trend Social Links">
+      <a class="social-link" href="https://www.instagram.com/deepaktrendofficial/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        Instagram
+      </a>
+      <a class="social-link" href="https://www.youtube.com/@deepaktrendofficial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+      <a class="social-link" href="https://chat.whatsapp.com/K4zHAPxIC5P3dNwORec5bB" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        WhatsApp Group
+      </a>
+      <a class="social-link" href="https://whatsapp.com/channel/0029VbE2gyPGJP8KrVqVw12C" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        WhatsApp Channel
+      </a>
+      <a class="social-link" href="https://www.facebook.com/deepaktrendofficial/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Facebook
+      </a>
+      <a class="social-link" href="https://www.threads.com/@deepaktrendofficial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg>
+        Threads
+      </a>
+      <a class="social-link" href="https://deepaktrendofficial.vercel.app/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm6.93 6h-3.2a12.84 12.84 0 0 0-1.36-3.43A8.03 8.03 0 0 1 18.93 8ZM12 4.06A10.97 10.97 0 0 1 13.66 8h-3.32A10.97 10.97 0 0 1 12 4.06ZM4.26 14a7.9 7.9 0 0 1 0-4h3.38a14.47 14.47 0 0 0 0 4Zm.81 2h3.2a12.84 12.84 0 0 0 1.36 3.43A8.03 8.03 0 0 1 5.07 16Zm3.2-8h-3.2a8.03 8.03 0 0 1 4.56-3.43A12.84 12.84 0 0 0 8.27 8ZM12 19.94A10.97 10.97 0 0 1 10.34 16h3.32A10.97 10.97 0 0 1 12 19.94Zm2.45-5.94H9.55a12.56 12.56 0 0 1 0-4h4.9a12.56 12.56 0 0 1 0 4Zm1.28 5.43A12.84 12.84 0 0 0 17.09 16h3.2a8.03 8.03 0 0 1-4.56 3.43ZM16.36 14a14.47 14.47 0 0 0 0-4h3.38a7.9 7.9 0 0 1 0 4Z"/></svg>
+        Website
+      </a>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2>XL Size</h2>
+    <!-- Size Selector Tabs -->
+    <div class="size-switcher-wrap">
+      <div class="switcher-prompt">CHOOSE YOUR SIZE</div>
+      <div class="size-tabs" role="tablist" aria-label="Select Maxi Size">
+        <button type="button" class="size-tab active" role="tab" aria-selected="true" data-target="panel-xl">
+          <span class="tab-title">Regular Size (XL)</span>
+          <span class="tab-sub">Standard fit • Normal body size</span>
+        </button>
+        <button type="button" class="size-tab" role="tab" aria-selected="false" data-target="panel-xxl">
+          <span class="tab-title">Plus / Double Size (XXL)</span>
+          <span class="tab-sub">Extra wide &amp; loose • Double size fit</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== PANEL 1: REGULAR SIZE (XL) ==================== -->
+    <section class="size-panel active" id="panel-xl" role="tabpanel">
+      <div class="panel-header">
+        <h2>Regular Size (XL) Collection</h2>
+        <span class="size-badge">Standard XL Fit</span>
+      </div>
+
       <div class="grid">
         <article class="item">
-          <div class="num">XL • DESIGN 01</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Brown</p>
-          <p><strong>Check pattern colours:</strong> Brown • Light Pink</p>
-          <a href="https://www.amazon.in/dp/B0HSVX9X67" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR SIZE (XL) • DESIGN 01</div>
+          <h3>Woolen Maxi</h3>
+          <p><strong>Fabric:</strong> Warm Woolen</p>
+          <div class="item-actions">
+            <a href="https://amzn.in/d/0fuQmQfH" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 02</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • Grey</p>
-          <a href="https://www.amazon.in/dp/B0HSW2XHMZ" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR XL • DESIGN 02 • COLOUR 01</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Colour:</strong> White &amp; Black</p>
+          <div class="item-actions">
+            <a href="https://amzn.in/d/0bhANHBs" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 03</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Navy Blue</p>
-          <p><strong>Check pattern colours:</strong> Navy Blue • White • Black</p>
-          <a href="https://www.amazon.in/dp/B0HSVRM34B" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR XL • DESIGN 02 • COLOUR 02</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Colour:</strong> Black &amp; Blue</p>
+          <div class="item-actions">
+            <a href="https://amzn.in/d/0hmNeUwk" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 04</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Brown</p>
-          <p><strong>Check pattern colours:</strong> Brown • White</p>
-          <a href="https://www.amazon.in/dp/B0HSVXTCZD" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR XL • DESIGN 02 • COLOUR 03</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Colour:</strong> Maroon &amp; White</p>
+          <div class="item-actions">
+            <a href="https://amzn.in/d/0hKqqFbS" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 05</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Red</p>
-          <p><strong>Check pattern colours:</strong> Red • White</p>
-          <a href="https://www.amazon.in/dp/B0HSVY1NGN" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR XL • DESIGN 02 • COLOUR 04</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Colour:</strong> Red &amp; White</p>
+          <div class="item-actions">
+            <a href="https://amzn.in/d/09hcq9gu" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 06</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • White</p>
-          <a href="https://www.amazon.in/dp/B0HSVP4PB1" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR XL • DESIGN 02 • COLOUR 05</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Colour:</strong> Blue &amp; White</p>
+          <div class="item-actions">
+            <a href="https://amzn.in/d/0131zxxn" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 07</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Blue</p>
-          <p><strong>Check pattern colours:</strong> Blue • White</p>
-          <a href="https://www.amazon.in/dp/B0HSW55V3V" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR SIZE (XL) • DESIGN 03</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Style:</strong> Front Chain</p>
+          <div class="item-actions">
+            <a href="https://dl.flipkart.com/s/Q5pRHXNNNN" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XL • DESIGN 08</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Dark Blue</p>
-          <p><strong>Check pattern colours:</strong> Dark Blue • White</p>
-          <a href="https://www.amazon.in/dp/B0HSVRB66G" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">REGULAR SIZE (XL) • DESIGN 04</div>
+          <h3>Sarina Maxi</h3>
+          <p><strong>Fabric:</strong> Sarina</p>
+          <div class="item-actions">
+            <a href="https://dl.flipkart.com/s/Q5hYRUNNNN" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="num">REGULAR SIZE (XL) • DESIGN 05</div>
+          <h3>Cotton Maxi</h3>
+          <p><strong>Fabric:</strong> Cotton</p>
+          <div class="item-actions">
+            <a href="https://dl.flipkart.com/s/Q5xPCYNNNN" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section>
-      <h2>XXL Size</h2>
+    <!-- ==================== PANEL 2: PLUS / DOUBLE SIZE (XXL) ==================== -->
+    <section class="size-panel" id="panel-xxl" role="tabpanel">
+      <div class="panel-header">
+        <h2>Plus / Double Size (XXL) Collection</h2>
+        <span class="size-badge">Double / Plus Size Fit</span>
+      </div>
+
       <div class="grid">
         <article class="item">
-          <div class="num">XXL • DESIGN 01</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • White</p>
-          <a href="https://www.amazon.in/dp/B0HSVSTWWP" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">PLUS / DOUBLE SIZE (XXL) • DESIGN 01</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Style:</strong> Front Chain</p>
+          <div class="item-actions">
+            <a href="https://dl.flipkart.com/s/Q5UrAgNNNN" target="_blank" rel="noopener">View &amp; Order Double Size XXL</a>
+          </div>
         </article>
+
         <article class="item">
-          <div class="num">XXL • DESIGN 02</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • Red</p>
-          <a href="https://www.amazon.in/dp/B0HSVNKB36" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
-        </article>
-        <article class="item">
-          <div class="num">XXL • DESIGN 03</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • Light Pink</p>
-          <a href="https://www.amazon.in/dp/B0HSVJ2LR6" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
-        </article>
-        <article class="item">
-          <div class="num">XXL • DESIGN 04</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Red</p>
-          <p><strong>Check pattern colours:</strong> Red • Green • Black</p>
-          <a href="https://www.amazon.in/dp/B0HSVY9XS1" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
-        </article>
-        <article class="item">
-          <div class="num">XXL • DESIGN 05</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Brown</p>
-          <p><strong>Check pattern colours:</strong> Brown • White</p>
-          <a href="https://www.amazon.in/dp/B0HSW8V2C6" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
-        </article>
-        <article class="item">
-          <div class="num">XXL • DESIGN 06</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Blue</p>
-          <p><strong>Check pattern colours:</strong> Blue • White</p>
-          <a href="https://www.amazon.in/dp/B0HSVV35XP" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
-        </article>
-        <article class="item">
-          <div class="num">XXL • DESIGN 07</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • Grey</p>
-          <a href="https://www.amazon.in/dp/B0HSVZRM4D" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
-        </article>
-        <article class="item">
-          <div class="num">XXL • DESIGN 08</div>
-          <h3>Maxi Dress</h3>
-          <p><strong>Piping colour:</strong> Black</p>
-          <p><strong>Check pattern colours:</strong> Black • Red</p>
-          <a href="https://www.amazon.in/dp/B0HSW49982" target="_blank" rel="noopener">View &amp; Order on Amazon</a>
+          <div class="num">PLUS / DOUBLE SIZE (XXL) • DESIGN 02</div>
+          <h3>Cotswool Maxi</h3>
+          <p><strong>Fabric:</strong> Cotswool</p>
+          <p><strong>Style:</strong> Front Chain</p>
+          <div class="item-actions">
+            <a href="https://dl.flipkart.com/s/4eJyG3uuuN" target="_blank" rel="noopener">View &amp; Order Double Size XXL</a>
+          </div>
         </article>
       </div>
     </section>
   </main>
 
-  <footer>Tap any design to view its product page and place your order on Amazon.</footer>
+  <footer>
+    <div class="footer-title">Connect With Deepak Trend</div>
+    <div class="social-bar" aria-label="Footer Social Links">
+      <a class="social-link" href="https://www.instagram.com/deepaktrendofficial/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        Instagram
+      </a>
+      <a class="social-link" href="https://www.youtube.com/@deepaktrendofficial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+      <a class="social-link" href="https://chat.whatsapp.com/K4zHAPxIC5P3dNwORec5bB" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        WhatsApp Group
+      </a>
+      <a class="social-link" href="https://whatsapp.com/channel/0029VbE2gyPGJP8KrVqVw12C" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        WhatsApp Channel
+      </a>
+      <a class="social-link" href="https://www.facebook.com/deepaktrendofficial/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Facebook
+      </a>
+      <a class="social-link" href="https://www.threads.com/@deepaktrendofficial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg>
+        Threads
+      </a>
+      <a class="social-link" href="https://deepaktrendofficial.vercel.app/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm6.93 6h-3.2a12.84 12.84 0 0 0-1.36-3.43A8.03 8.03 0 0 1 18.93 8ZM12 4.06A10.97 10.97 0 0 1 13.66 8h-3.32A10.97 10.97 0 0 1 12 4.06ZM4.26 14a7.9 7.9 0 0 1 0-4h3.38a14.47 14.47 0 0 0 0 4Zm.81 2h3.2a12.84 12.84 0 0 0 1.36 3.43A8.03 8.03 0 0 1 5.07 16Zm3.2-8h-3.2a8.03 8.03 0 0 1 4.56-3.43A12.84 12.84 0 0 0 8.27 8ZM12 19.94A10.97 10.97 0 0 1 10.34 16h3.32A10.97 10.97 0 0 1 12 19.94Zm2.45-5.94H9.55a12.56 12.56 0 0 1 0-4h4.9a12.56 12.56 0 0 1 0 4Zm1.28 5.43A12.84 12.84 0 0 0 17.09 16h3.2a8.03 8.03 0 0 1-4.56 3.43ZM16.36 14a14.47 14.47 0 0 0 0-4h3.38a7.9 7.9 0 0 1 0 4Z"/></svg>
+        Website
+      </a>
+    </div>
+
+    <div>© Deepak Trend • Tap any design to view details and order on Amazon or Flipkart.</div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Light / Dark Theme Switcher */
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeLabel.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+        try {
+          localStorage.setItem('deepakTrendTheme', theme);
+        } catch (e) {}
+      }
+
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('deepakTrendTheme') || 'light';
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      toggleBtn.addEventListener('click', function () {
+        const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+
+      /* Size Tab Switcher (XL vs XXL) */
+      const tabs = document.querySelectorAll('.size-tab');
+      const panels = document.querySelectorAll('.size-panel');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetId = tab.getAttribute('data-target');
+
+          tabs.forEach(function (t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+
+          panels.forEach(function (p) {
+            p.classList.remove('active');
+          });
+
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const activePanel = document.getElementById(targetId);
+          if (activePanel) {
+            activePanel.classList.add('active');
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
