@@ -250,7 +250,7 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -273,6 +273,39 @@
       border: 1px solid var(--warn-border);
     }
 
+    /* Fabric Filter Tabs */
+    .fabric-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .fabric-tab {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fabric-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .fabric-tab.active {
+      background: var(--accent);
+      color: var(--btn-text);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -289,6 +322,10 @@
       padding: 18px 16px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .item.hidden {
+      display: none;
     }
 
     .item:hover {
@@ -443,8 +480,17 @@
         <span class="size-badge">Standard XL Fit</span>
       </div>
 
+      <!-- Fabric Filter Tabs for XL -->
+      <div class="fabric-tabs" role="tablist" aria-label="Filter Regular Size by Fabric">
+        <button type="button" class="fabric-tab active" data-fabric="all">All</button>
+        <button type="button" class="fabric-tab" data-fabric="cotswool">Cotswool</button>
+        <button type="button" class="fabric-tab" data-fabric="sarina">Sarina</button>
+        <button type="button" class="fabric-tab" data-fabric="cotton">Cotton</button>
+        <button type="button" class="fabric-tab" data-fabric="satin">Satin</button>
+      </div>
+
       <div class="grid">
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">REGULAR XL • DESIGN 01 • COLOUR 01</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -454,7 +500,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">REGULAR XL • DESIGN 01 • COLOUR 02</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -464,7 +510,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">REGULAR XL • DESIGN 01 • COLOUR 03</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -474,7 +520,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">REGULAR XL • DESIGN 01 • COLOUR 04</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -484,7 +530,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">REGULAR XL • DESIGN 01 • COLOUR 05</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -494,7 +540,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">REGULAR SIZE (XL) • DESIGN 02</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -504,21 +550,30 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="sarina">
           <div class="num">REGULAR SIZE (XL) • DESIGN 03</div>
-          <h3>Sarina Maxi</h3>
+          <h3>Kaftan Maxi</h3>
           <p><strong>Fabric:</strong> Sarina</p>
           <div class="item-actions">
             <a href="https://dl.flipkart.com/s/Q5hYRUNNNN" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotton">
           <div class="num">REGULAR SIZE (XL) • DESIGN 04</div>
           <h3>Cotton Maxi</h3>
           <p><strong>Fabric:</strong> Cotton</p>
           <div class="item-actions">
             <a href="https://dl.flipkart.com/s/Q5xPCYNNNN" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
+          </div>
+        </article>
+
+        <article class="item" data-fabric="satin">
+          <div class="num">REGULAR SIZE (XL) • DESIGN 05</div>
+          <h3>Satin Embossed Maxi</h3>
+          <p><strong>Fabric:</strong> Satin </p>
+          <div class="item-actions">
+            <a href="https://dl.flipkart.com/s/6L4LyGNNNN" target="_blank" rel="noopener">View &amp; Order Regular XL</a>
           </div>
         </article>
       </div>
@@ -531,8 +586,14 @@
         <span class="size-badge">Double / Plus Size Fit</span>
       </div>
 
+      <!-- Fabric Filter Tabs for XXL -->
+      <div class="fabric-tabs" role="tablist" aria-label="Filter Plus Size by Fabric">
+        <button type="button" class="fabric-tab active" data-fabric="all">All</button>
+        <button type="button" class="fabric-tab" data-fabric="cotswool">Cotswool</button>
+      </div>
+
       <div class="grid">
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">PLUS / DOUBLE SIZE (XXL) • DESIGN 01</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -542,7 +603,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">PLUS / DOUBLE SIZE (XXL) • DESIGN 02</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -552,7 +613,7 @@
           </div>
         </article>
 
-        <article class="item">
+        <article class="item" data-fabric="cotswool">
           <div class="num">PLUS / DOUBLE SIZE (XXL) • DESIGN 03</div>
           <h3>Cotswool Maxi</h3>
           <p><strong>Fabric:</strong> Cotswool</p>
@@ -652,6 +713,31 @@
           if (activePanel) {
             activePanel.classList.add('active');
           }
+        });
+      });
+
+      /* Fabric Filter Tabs inside each Panel */
+      panels.forEach(function (panel) {
+        const fabricTabs = panel.querySelectorAll('.fabric-tab');
+        const items = panel.querySelectorAll('.item');
+
+        fabricTabs.forEach(function (fTab) {
+          fTab.addEventListener('click', function () {
+            const selectedFabric = fTab.getAttribute('data-fabric');
+
+            fabricTabs.forEach(function (t) {
+              t.classList.remove('active');
+            });
+            fTab.classList.add('active');
+
+            items.forEach(function (item) {
+              if (selectedFabric === 'all' || item.getAttribute('data-fabric') === selectedFabric) {
+                item.classList.remove('hidden');
+              } else {
+                item.classList.add('hidden');
+              }
+            });
+          });
         });
       });
     })();
